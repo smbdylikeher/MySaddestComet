@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Comet Sadness 🚀💫</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><text y="16" font-size="16">🐰</text></svg>'), auto;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom,
+                #0f0c29 0%,
+                #302b63 25%,
+                #24243e 50%,
+                #302b63 75%,
+                #0f0c29 100%
+            );
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Stars */
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: star-twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes star-twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Shooting Stars */
+        .shooting-star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px white;
+            animation: shoot 3s linear infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translateX(0) translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-300px) translateY(300px);
+                opacity: 0;
+            }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            z-index: 10;
+        }
+
+        /* Landing Section */
+        .landing {
+            text-align: center;
+            max-width: 600px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #FFB6D9;
+            text-shadow: 0 0 30px rgba(255, 182, 217, 0.6);
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 30px rgba(255, 182, 217, 0.6); }
+            50% { text-shadow: 0 0 50px rgba(255, 182, 217, 0.9); }
+        }
+
+        .subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: #B8A4FF;
+            margin-bottom: 50px;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #B8A4FF, #FFB6D9);
+            color: #1a0f3e;
+            font-weight: 600;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(184, 164, 255, 0.5);
+        }
+
+        .btn-music {
+            background: linear-gradient(135deg, #FFB6D9, #FFA8E2);
+            color: #1a0f3e;
+            font-weight: 500;
+        }
+
+        .btn-music:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(255, 182, 217, 0.5);
+        }
+
+        /* Slides Container */
+        .slides-container {
+            display: none;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .slides-container.active {
+            display: block;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .slide {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide.active {
+            display: block;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(184, 164, 255, 0.02) 2px,
+                rgba(184, 164, 255, 0.02) 4px
+            );
+            pointer-events: none;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #302b63;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .slide-text {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #4a4a6a;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .slide-text.typing {
+            overflow: hidden;
+            white-space: pre-wrap;
+            animation: typing 3s steps(100);
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .emoji-decoration {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 30px 0;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .nav-btn {
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #B8A4FF, #FFB6D9);
+            color: white;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(184, 164, 255, 0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Hug Popup */
+        .hug-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 50px 60px;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            z-index: 1000;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .hug-popup.active {
+            display: block;
+        }
+
+        .hug-text {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: #FFB6D9;
+            margin-bottom: 20px;
+        }
+
+        .hug-emoji {
+            font-size: 5rem;
+            animation: hug-bounce 0.5s ease-in-out 3;
+        }
+
+        @keyframes hug-bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Background Overlay */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Audio Element */
+        audio {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .slide {
+                padding: 40px 30px;
+            }
+
+            .slide-title {
+                font-size: 1.5rem;
+            }
+
+            .slide-text {
+                font-size: 1rem;
+                line-height: 1.8;
+            }
+
+            .button-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Shooting Stars -->
+    <div class="shooting-star" style="top: 10%; right: 20%; animation-delay: 0s;"></div>
+    <div class="shooting-star" style="top: 30%; right: 60%; animation-delay: 2s;"></div>
+    <div class="shooting-star" style="top: 60%; right: 30%; animation-delay: 4s;"></div>
+    <div class="shooting-star" style="top: 80%; right: 70%; animation-delay: 6s;"></div>
+
+    <!-- 🎵 MUSIK - Ganti dengan file musik yang kamu upload -->
+    <audio id="bgMusic" loop>
+        <source src="EveryBreath.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Landing Section -->
+        <div class="landing" id="landing">
+            <h1 class="main-title">My Comet Sadness 🚀💫</h1>
+            <p class="subtitle">A Letter From Ferdi For His Galaxy Named Eren.</p>
+            
+            <div class="button-group">
+                <button class="btn btn-start" onclick="startMessage()">🌙 Start Message</button>
+                <button class="btn btn-music" id="musicBtn" onclick="toggleMusic()">🎶 Play Boyce Avenue – Every Breath</button>
+            </div>
+        </div>
+
+        <!-- Slides Container -->
+        <div class="slides-container" id="slidesContainer">
+            <!-- Slide 1 -->
+            <div class="slide active" id="slide1">
+                <div class="slide-content">
+                    <h2 class="slide-title">Introduction 🌌</h2>
+                    <p class="slide-text">
+                        Aku Ferdi, hari ini aku udah melakukan hal bodoh pada galaksi nya aku karena sudah membuat komet tercinta aku dengan nama ilmiah Eren sedih dan kecewa dengan kelakuan Ferdi ini.
+                    </p>
+                    <p class="slide-text">
+                        Ferdi melakukan kebodohan ini secara sadar dan tidak sama sekali menunjukan kedewasaan.
+                    </p>
+                    <div class="emoji-decoration">💔✨🪐</div>
+                    <div class="nav-buttons">
+                        <button class="nav-btn" onclick="prevSlide()" disabled>⬅️ Previous</button>
+                        <button class="nav-btn" onclick="nextSlide()">Next ➡️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide" id="slide2">
+                <div class="slide-content">
+                    <h2 class="slide-title">The Confession 💭</h2>
+                    <p class="slide-text">
+                        Yang Ferdi inginkan cuma satu: Eren ngerti perasaan kangennya Ferdi ke Eren. Tapi Ferdi lupa satu hal: Eren juga capek, sibuk, dan tetap sayang—walaupun lagi tenggelam di ribuan hal dalam hidupnya.
+                    </p>
+                    <div class="emoji-decoration">☄️😢 → 🪐❤️</div>
+                    <div class="nav-buttons">
+                        <button class="nav-btn" onclick="prevSlide()">⬅️ Previous</button>
+                        <button class="nav-btn" onclick="nextSlide()">Next ➡️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide" id="slide3">
+                <div class="slide-content">
+                    <h2 class="slide-title">The Self-Reminder 🌟</h2>
+                    <p class="slide-text">
+                        Mulai hari ini Ferdi janji: lebih sabar, lebih dewasa, lebih sayang, dan bukan cuma minta diperhatikan tapi juga ngerti Eren.
+                    </p>
+                    <p class="slide-text">
+                        Tanpa merugikan siapapun. Tanpa egois. Tanpa bikin Eren ngerasa sendirian.
+                    </p>
+                    <div class="emoji-decoration">🌍❤️🌙</div>
+                    <div class="nav-buttons">
+                        <button class="nav-btn" onclick="prevSlide()">⬅️ Previous</button>
+                        <button class="nav-btn" onclick="nextSlide()">Next ➡️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide" id="slide4">
+                <div class="slide-content">
+                    <h2 class="slide-title">The Appreciation ✨</h2>
+                    <p class="slide-text">
+                        Permintaan maaf Ferdi dikirim kepada wanita hebat dengan senyuman yang bikin matahari aja iri.
+                    </p>
+                    <p class="slide-text">
+                        Cantiknya bukan cuma wajah, tapi cara kamu bertahan walau capek.
+                    </p>
+                    <p class="slide-text">
+                        Kamu bikin seluruh galaksi Ferdi punya warna.
+                    </p>
+                    <div class="emoji-decoration">🌟💖🌌</div>
+                    <div class="nav-buttons">
+                        <button class="nav-btn" onclick="prevSlide()">⬅️ Previous</button>
+                        <button class="nav-btn" onclick="nextSlide()">Next ➡️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide" id="slide5">
+                <div class="slide-content">
+                    <h2 class="slide-title">Final Message 💙</h2>
+                    <p class="slide-text" style="text-align: center; font-size: 1.4rem; font-weight: 400;">
+                        I'm Sorry, Eren.<br>
+                        Karena egois, aku bikin kamu kecewa.
+                    </p>
+                    <p class="slide-text" style="text-align: center; font-size: 1.5rem; font-weight: 500; color: #FFB6D9;">
+                        But I'm always, always, all the way<br>
+                        falling in love with you.
+                    </p>
+                    <p class="slide-text" style="text-align: right; font-family: 'Caveat', cursive; font-size: 1.8rem; color: #302b63;">
+                        — Ferdi 💙
+                    </p>
+                    <div style="text-align: center; margin-top: 40px;">
+                        <button class="btn btn-start" onclick="showHug()">⭐ Tap to Hug Ferdi 🤍</button>
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="nav-btn" onclick="prevSlide()">⬅️ Previous</button>
+                        <button class="nav-btn" onclick="restartSlides()">🔄 Restart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hug Popup -->
+    <div class="overlay" id="overlay"></div>
+    <div class="hug-popup" id="hugPopup">
+        <div class="hug-text">Virtual Hug Delivered!</div>
+        <div class="hug-emoji">🤗✨</div>
+        <button class="btn btn-start" onclick="closeHug()" style="margin-top: 30px;">Close 💕</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 5;
+        let musicPlaying = false;
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+
+        // Generate Stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 200; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Start Message
+        function startMessage() {
+            document.getElementById('landing').style.display = 'none';
+            document.getElementById('slidesContainer').classList.add('active');
+        }
+
+        // Next Slide
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                document.getElementById('slide' + currentSlide).classList.remove('active');
+                currentSlide++;
+                document.getElementById('slide' + currentSlide).classList.add('active');
+            }
+        }
+
+        // Previous Slide
+        function prevSlide() {
+            if (currentSlide > 1) {
+                document.getElementById('slide' + currentSlide).classList.remove('active');
+                currentSlide--;
+                document.getElementById('slide' + currentSlide).classList.add('active');
+            }
+        }
+
+        // Restart Slides
+        function restartSlides() {
+            document.getElementById('slide' + currentSlide).classList.remove('active');
+            currentSlide = 1;
+            document.getElementById('slide1').classList.add('active');
+        }
+
+        // Toggle Music
+        function toggleMusic() {
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicBtn.textContent = '🎶 Play Boyce Avenue – Every Breath';
+                musicPlaying = false;
+            } else {
+                bgMusic.play();
+                musicBtn.textContent = '⏸️ Pause Music';
+                musicPlaying = true;
+            }
+        }
+
+        // Show Hug Popup
+        function showHug() {
+            document.getElementById('overlay').classList.add('active');
+            document.getElementById('hugPopup').classList.add('active');
+        }
+
+        // Close Hug Popup
+        function closeHug() {
+            document.getElementById('overlay').classList.remove('active');
+            document.getElementById('hugPopup').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
